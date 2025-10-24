@@ -1,0 +1,2 @@
+-- Rollback initial setup
+-- Note: We don't drop uuid-ossp extension as it may be used by other schemas or services

@@ -1,0 +1,15 @@
+FROM golang:1.25-alpine AS base
+
+RUN apk add --no-cache curl git
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+
+RUN go mod download
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["go", "run", "cmd/app/main.go"]
